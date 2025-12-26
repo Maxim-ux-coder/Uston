@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USTON - Помощник для Преподавателей 🎓</title>
+    <meta name="description" content="Умный бот-помощник для преподавателей. Зарабатывайте токены, используйте AI для подготовки уроков, получайте сертификаты!">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 🎄 Снежинки -->
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <!-- 🌟 Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">USTON</span>
+                    <span class="beta-badge">BETA</span>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#features" class="nav-link">Возможности</a></li>
+                    <li><a href="#how-it-works" class="nav-link">Как работает</a></li>
+                    <li><a href="#pricing" class="nav-link">Тарифы</a></li>
+                    <li><a href="#stats" class="nav-link">Статистика</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                        <span class="sun-icon">☀️</span>
+                        <span class="moon-icon">🌙</span>
+                    </button>
+                    <a href="https://t.me/+GszhzLiFUW9iNTRi" class="btn btn-primary" target="_blank">
+                        <span class="btn-icon">💬</span>
+                        Сообщество
+                    </a>
+                    <a href="https://t.me/uston_robot" class="btn btn-gradient pulse" target="_blank">
+                        <span class="btn-icon">🚀</span>
+                        Запустить бота
+                    </a>
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🎉 Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🎄</span>
+                    Новогодний конкурс — призовой фонд 363 токена!
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="gradient-text">Помощник</span><br>
+                    для преподавателей
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Зарабатывайте токены, используйте AI для подготовки уроков, 
+                    получайте сертификаты и участвуйте в конкурсах
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="https://t.me/uston_robot" class="btn btn-hero btn-gradient" target="_blank">
+                        <span class="btn-icon">🚀</span>
+                        Начать бесплатно
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="#how-it-works" class="btn btn-hero btn-secondary">
+                        <span class="btn-icon">▶️</span>
+                        Как это работает
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" data-target="1247">0</div>
+                        <div class="stat-label">Активных пользователей</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" data-target="3521">0</div>
+                        <div class="stat-label">Выполнено заданий</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" data-target="98">0</div>
+                        <div class="stat-label">Средний рейтинг</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="chat-message bot-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-bubble">
+                                Привет! Я USTON — твой AI-помощник для подготовки уроков 🎓
+                            </div>
+                        </div>
+                        <div class="chat-message user-message">
+                            <div class="message-bubble">
+                                Создай план урока по физике для 8 класса
+                            </div>
+                        </div>
+                        <div class="chat-message bot-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-bubble">
+                                ✅ Готово! План урока создан с примерами и заданиями
+                            </div>
+                        </div>
+                        <div class="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="phone-notch"></div>
+                </div>
+
+                <!-- Floating elements -->
+                <div class="floating-element" style="top: 10%; left: -10%;">
+                    <div class="float-card">
+                        <span class="float-icon">💰</span>
+                        <span class="float-text">+5 токенов</span>
+                    </div>
+                </div>
+                <div class="floating-element" style="top: 40%; right: -10%;">
+                    <div class="float-card">
+                        <span class="float-icon">🎓</span>
+                        <span class="float-text">Викторина</span>
+                    </div>
+                </div>
+                <div class="floating-element" style="bottom: 20%; left: -5%;">
+                    <div class="float-card">
+                        <span class="float-icon">📜</span>
+                        <span class="float-text">Сертификат</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎁 Новогодний конкурс -->
+    <section class="contest-banner">
+        <div class="container">
+            <div class="contest-content">
+                <div class="contest-icon">🎄</div>
+                <div class="contest-text">
+                    <h3>Новогодний конкурс!</h3>
+                    <p>🥇 1 место — 221 токен • 🥈 2 место — 121 токен • 🥉 3 место — 21 токен</p>
+                </div>
+                <a href="#pricing" class="btn btn-contest">Участвовать</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✨ Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Возможности</span>
+                <h2 class="section-title">Всё, что нужно преподавателю</h2>
+                <p class="section-subtitle">
+                    Мощные инструменты для современного образования
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon gradient-bg-1">
+                        <span>💰</span>
+                    </div>
+                    <h3 class="feature-title">Заработок токенов</h3>
+                    <p class="feature-description">
+                        Выполняйте простые задания, проходите викторины, 
+                        приглашайте друзей и получайте ежедневные бонусы
+                    </p>
+                    <ul class="feature-list">
+                        <li>🎁 Ежедневные бонусы 0.5-2 токена</li>
+                        <li>🎓 Викторины до 0.5 токена</li>
+                        <li>📋 Задания 5-50 токенов</li>
+                        <li>👥 Рефералы 2+ токена</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon gradient-bg-2">
+                        <span>🤖</span>
+                    </div>
+                    <h3 class="feature-title">AI-Помощник</h3>
+                    <p class="feature-description">
+                        Используйте токены для получения помощи с планированием 
+                        уроков, созданием заданий и методических материалов
+                    </p>
+                    <ul class="feature-list">
+                        <li>📚 Планы уроков — 5 токенов</li>
+                        <li>📝 Рабочие листы — 10 токенов</li>
+                        <li>📊 Тесты и задания — 10 токенов</li>
+                        <li>🎨 Презентации — 20 токенов</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon gradient-bg-3">
+                        <span>🎓</span>
+                    </div>
+                    <h3 class="feature-title">Викторины</h3>
+                    <p class="feature-description">
+                        Отвечайте на вопросы по разным темам, 
+                        зарабатывайте токены и проверяйте свои знания
+                    </p>
+                    <ul class="feature-list">
+                        <li>🟢 Легкий — 0.1 токен</li>
+                        <li>🟡 Средний — 0.25 токена</li>
+                        <li>🔴 Сложный — 0.5 токена</li>
+                        <li>📊 Лимит 5 вопросов/день</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon gradient-bg-4">
+                        <span>📜</span>
+                    </div>
+                    <h3 class="feature-title">Сертификаты</h3>
+                    <p class="feature-description">
+                        Генерируйте профессиональные PDF-сертификаты 
+                        для участников и спикеров мероприятий
+                    </p>
+                    <ul class="feature-list">
+                        <li>🎤 Для спикеров</li>
+                        <li>👥 Для участников</li>
+                        <li>📄 PDF формат</li>
+                        <li>🆓 Бесплатно</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon gradient-bg-5">
+                        <span>👥</span>
+                    </div>
+                    <h3 class="feature-title">Реферальная программа</h3>
+                    <p class="feature-description">
+                        Приглашайте коллег и получайте вознаграждение 
+                        до 10 уровней вглубь
+                    </p>
+                    <ul class="feature-list">
+                        <li>1️⃣ Уровень 1 — 2 токена</li>
+                        <li>2️⃣ Уровень 2 — 1 токен</li>
+                        <li>3️⃣ Уровень 3 — 0.5 токена</li>
+                        <li>🔟 До 10 уровней</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon gradient-bg-6">
+                        <span>💸</span>
+                    </div>
+                    <h3 class="feature-title">Вывод средств</h3>
+                    <p class="feature-description">
+                        Накопленные токены можно вывести на карту 
+                        или электронный кошелек
+                    </p>
+                    <ul class="feature-list">
+                        <li>💳 Банковские карты</li>
+                        <li>💰 ЮMoney, QIWI</li>
+                        <li>📊 Минимум 100 токенов</li>
+                        <li>⚡️ Вывод 1-3 дня</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎯 How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Инструкция</span>
+                <h2 class="section-title">Как начать за 3 шага</h2>
+                <p class="section-subtitle">
+                    Простая регистрация за 1 минуту
+                </p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step" data-aos="fade-right">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <div class="step-icon">📱</div>
+                        <h3 class="step-title">Запустите бота</h3>
+                        <p class="step-description">
+                            Откройте Telegram и найдите бота @uston_robot. 
+                            Нажмите /start и подпишитесь на сообщество
+                        </p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="phone-mini">
+                            <div class="phone-screen-mini">
+                                <div class="telegram-icon">📱</div>
+                                <div class="start-button">/start</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step" data-aos="fade-left">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <div class="step-icon">💰</div>
+                        <h3 class="step-title">Зарабатывайте токены</h3>
+                        <p class="step-description">
+                            Получите стартовый бонус 5 токенов. Выполняйте задания, 
+                            проходите викторины и приглашайте друзей
+                        </p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="token-counter">
+                            <div class="token">💰</div>
+                            <div class="counter">+5</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step" data-aos="fade-right">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <div class="step-icon">🤖</div>
+                        <h3 class="step-title">Используйте AI</h3>
+                        <p class="step-description">
+                            Выбирайте нужную услугу, описывайте задачу и получайте 
+                            готовый материал от AI-помощника
+                        </p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="ai-animation">
+                            <div class="ai-brain">🧠</div>
+                            <div class="ai-waves">
+                                <div class="wave"></div>
+                                <div class="wave"></div>
+                                <div class="wave"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-container">
+                <a href="https://t.me/uston_robot" class="btn btn-large btn-gradient" target="_blank">
+                    <span class="btn-icon">🚀</span>
+                    Начать сейчас бесплатно
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💎 Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Тарифы</span>
+                <h2 class="section-title">Прозрачные цены на услуги</h2>
+                <p class="section-subtitle">
+                    Платите только за то, что используете
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Tier 1 -->
+                <div class="pricing-card" data-aos="zoom-in">
+                    <div class="pricing-badge">Популярное</div>
+                    <div class="pricing-icon">💡</div>
+                    <h3 class="pricing-title">Методическая помощь</h3>
+                    <div class="pricing-price">
+                        <span class="price-value">5</span>
+                        <span class="price-currency">токенов</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✅ Редактирование документов</li>
+                        <li>✅ Идеи для вовлечённости</li>
+                        <li>✅ Поурочные планы</li>
+                        <li>✅ Конспекты уроков</li>
+                        <li>✅ Объяснение тем</li>
+                    </ul>
+                    <a href="https://t.me/uston_robot" class="btn btn-pricing" target="_blank">Выбрать</a>
+                </div>
+
+                <!-- Tier 2 -->
+                <div class="pricing-card featured" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="pricing-badge gradient">Лучшее</div>
+                    <div class="pricing-icon">📝</div>
+                    <h3 class="pricing-title">Планирование и оценка</h3>
+                    <div class="pricing-price">
+                        <span class="price-value">10</span>
+                        <span class="price-currency">токенов</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✅ Рабочие листы</li>
+                        <li>✅ Задания разной сложности</li>
+                        <li>✅ Проверка ДЗ с комментариями</li>
+                        <li>✅ Тесты с ответами</li>
+                        <li>✅ Контрольные работы</li>
+                        <li>✅ Задания ЕГЭ/ОГЭ</li>
+                    </ul>
+                    <a href="https://t.me/uston_robot" class="btn btn-pricing btn-gradient" target="_blank">Выбрать</a>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="pricing-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="pricing-badge">Премиум</div>
+                    <div class="pricing-icon">⭐</div>
+                    <h3 class="pricing-title">Продвинутые услуги</h3>
+                    <div class="pricing-price">
+                        <span class="price-value">15-20</span>
+                        <span class="price-currency">токенов</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✅ Сценарии уроков</li>
+                        <li>✅ Методические рекомендации</li>
+                        <li>✅ Презентации</li>
+                        <li>✅ Индивидуальные планы</li>
+                        <li>✅ Приоритетная поддержка</li>
+                    </ul>
+                    <a href="https://t.me/uston_robot" class="btn btn-pricing" target="_blank">Выбрать</a>
+                </div>
+            </div>
+
+            <div class="pricing-note">
+                💡 Стартовый бонус 5 токенов при регистрации
+            </div>
+        </div>
+    </section>
+
+    <!-- 📊 Statistics -->
+    <section id="stats" class="statistics">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Статистика</span>
+                <h2 class="section-title">Нам доверяют преподаватели</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card" data-aos="flip-left">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number" data-target="1247">0</div>
+                    <div class="stat-label">Активных пользователей</div>
+                    <div class="stat-growth">
+                        <span class="growth-icon">📈</span>
+                        <span class="growth-text">+23% за месяц</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-number" data-target="3521">0</div>
+                    <div class="stat-label">Выполнено заданий</div>
+                    <div class="stat-growth">
+                        <span class="growth-icon">📈</span>
+                        <span class="growth-text">+45% за месяц</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-number" data-target="12847">0</div>
+                    <div class="stat-label">Токенов заработано</div>
+                    <div class="stat-growth">
+                        <span class="growth-icon">📈</span>
+                        <span class="growth-text">+67% за месяц</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">Средний рейтинг</div>
+                    <div class="stat-growth">
+                        <span class="growth-icon">⭐</span>
+                        <span class="growth-text">из 100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎯 Contest Leaderboard -->
+    <section class="leaderboard">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🎄 Конкурс</span>
+                <h2 class="section-title">Новогодний рейтинг</h2>
+                <p class="section-subtitle">
+                    Топ-10 участников получат призы!
+                </p>
+            </div>
+
+            <div class="leaderboard-container">
+                <div class="leaderboard-prizes">
+                    <div class="prize-card gold" data-aos="zoom-in">
+                        <div class="prize-medal">🥇</div>
+                        <div class="prize-place">1 место</div>
+                        <div class="prize-amount">221 токен</div>
+                    </div>
+                    <div class="prize-card silver" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="prize-medal">🥈</div>
+                        <div class="prize-place">2 место</div>
+                        <div class="prize-amount">121 токен</div>
+                    </div>
+                    <div class="prize-card bronze" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="prize-medal">🥉</div>
+                        <div class="prize-place">3 место</div>
+                        <div class="prize-amount">21 токен</div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <div class="col-rank">Место</div>
+                        <div class="col-user">Участник</div>
+                        <div class="col-tokens">Токены</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row">
+                            <div class="col-rank">🥇</div>
+                            <div class="col-user">
+                                <div class="user-avatar">👤</div>
+                                <span>Иван И.</span>
+                            </div>
+                            <div class="col-tokens">234.50</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col-rank">🥈</div>
+                            <div class="col-user">
+                                <div class="user-avatar">👤</div>
+                                <span>Мария П.</span>
+                            </div>
+                            <div class="col-tokens">198.25</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col-rank">🥉</div>
+                            <div class="col-user">
+                                <div class="user-avatar">👤</div>
+                                <span>Алексей С.</span>
+                            </div>
+                            <div class="col-tokens">167.80</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col-rank">4</div>
+                            <div class="col-user">
+                                <div class="user-avatar">👤</div>
+                                <span>Елена К.</span>
+                            </div>
+                            <div class="col-tokens">145.60</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col-rank">5</div>
+                            <div class="col-user">
+                                <div class="user-avatar">👤</div>
+                                <span>Дмитрий В.</span>
+                            </div>
+                            <div class="col-tokens">132.40</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-cta">
+                    <a href="https://t.me/uston_robot" class="btn btn-gradient" target="_blank">
+                        <span class="btn-icon">🏆</span>
+                        Участвовать в конкурсе
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ❓ FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">FAQ</span>
+                <h2 class="section-title">Часто задаваемые вопросы</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question">
+                        <span class="faq-icon">❓</span>
+                        <h3>Как начать пользоваться ботом?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Просто откройте Telegram, найдите бота @uston_robot, нажмите /start и подпишитесь на наше сообщество. Вы сразу получите стартовый бонус 5 токенов!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question">
+                        <span class="faq-icon">💰</span>
+                        <h3>Как заработать токены?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Есть 4 способа:</p>
+                        <ul>
+                            <li>🎁 Ежедневные бонусы (0.5-2 токена каждые 24 часа)</li>
+                            <li>🎓 Викторины (до 0.5 токена за вопрос, лимит 5 в день)</li>
+                            <li>📋 Выполнение заданий (5-50 токенов)</li>
+                            <li>👥 Реферальная программа (2+ токена за друга)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question">
+                        <span class="faq-icon">🤖</span>
+                        <h3>Какие услуги предоставляет AI?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>AI-помощник может создать:</p>
+                        <ul>
+                            <li>📚 Планы уроков (5 токенов)</li>
+                            <li>📝 Рабочие листы и задания (10 токенов)</li>
+                            <li>📊 Тесты и контрольные работы (10 токенов)</li>
+                            <li>🎨 Презентации (20 токенов)</li>
+                            <li>📖 Методические материалы (15 токенов)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-question">
+                        <span class="faq-icon">💸</span>
+                        <h3>Как вывести токены?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Минимальная сумма для вывода — 100 токенов. Поддерживаются банковские карты, ЮMoney, QIWI и другие способы. Заявка обрабатывается 1-3 дня.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="faq-question">
+                        <span class="faq-icon">🎄</span>
+                        <h3>Как участвовать в новогоднем конкурсе?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Просто зарабатывайте токены любым способом! В конце конкурса топ-3 пользователя получат призы: 🥇 221 токен, 🥈 121 токен, 🥉 21 токен.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="faq-question">
+                        <span class="faq-icon">📜</span>
+                        <h3>Сертификаты бесплатные?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да! Генерация PDF-сертификатов для спикеров и участников полностью бесплатна. Просто выберите тип сертификата и введите имя.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🚀 CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-icon">🎓</div>
+                <h2 class="cta-title">Готовы начать?</h2>
+                <p class="cta-subtitle">
+                    Присоединяйтесь к 1200+ преподавателям, которые уже используют USTON
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://t.me/uston_robot" class="btn btn-large btn-gradient pulse" target="_blank">
+                        <span class="btn-icon">🚀</span>
+                        Запустить бота бесплатно
+                    </a>
+                    <a href="https://t.me/+GszhzLiFUW9iNTRi" class="btn btn-large btn-secondary" target="_blank">
+                        <span class="btn-icon">💬</span>
+                        Присоединиться к сообществу
+                    </a>
+                </div>
+                <div class="cta-note">
+                    ✨ Стартовый бонус 5 токенов при регистрации
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📱 Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">🎓</span>
+                        <span class="logo-text">USTON</span>
+                    </div>
+                    <p class="footer-description">
+                        Помощник для современных преподавателей. 
+                        Зарабатывайте токены, используйте AI и развивайтесь вместе с нами.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://t.me/creatorsteachers" class="social-link" target="_blank">
+                            <span>📱</span>
+                        </a>
+                        <a href="#" class="social-link" target="_blank">
+                            <span>📧</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Продукт</h4>
+                        <ul class="footer-list">
+                            <li><a href="#features">Возможности</a></li>
+                            <li><a href="#how-it-works">Как работает</a></li>
+                            <li><a href="#pricing">Тарифы</a></li>
+                            <li><a href="#stats">Статистика</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Поддержка</h4>
+                        <ul class="footer-list">
+                            <li><a href="#faq">FAQ</a></li>
+                            <li><a href="https://t.me/sahakyanvahan">Связаться</a></li>
+                            <li><a href="https://t.me/+GszhzLiFUW9iNTRi">Сообщество</a></li>
+                            <li><a href="#">Документация</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Компания</h4>
+                        <ul class="footer-list">
+                            <li><a href="#">О нас</a></li>
+                            <li><a href="#">Блог</a></li>
+                            <li><a href="#">Вакансии</a></li>
+                            <li><a href="#">Пресс-кит</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Юридическое</h4>
+                        <ul class="footer-list">
+                            <li><a href="#">Политика конфиденциальности</a></li>
+                            <li><a href="#">Условия использования</a></li>
+                            <li><a href="#">Cookie</a></li>
+                            <li><a href="#">Лицензия</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    © 2024 USTON. Все права защищены.
+                </p>
+                <p class="made-with">
+                    Сделано с ❤️ для преподавателей
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🎄 Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Наверх">
+        <span>↑</span>
+    </button>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
